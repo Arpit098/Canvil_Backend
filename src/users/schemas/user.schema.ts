@@ -7,13 +7,14 @@ export type UserDocument = HydratedDocument<User>;
 export class User {
   @Prop({ required: true })
   name: string;
-
   @Prop({ required: true, unique: true })
-  googleId: string; // Used for OAuth identification
+  googleId: string;
   @Prop({ required: true, unique: true })
   email: string;
   @Prop()
-  avatarUrl?: string; // Optional: good for a canvas app profile
+  avatarUrl?: string;
+  @Prop({ exclude: true })
+  hashedRefreshToken?: string;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

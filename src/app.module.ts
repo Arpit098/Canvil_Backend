@@ -7,6 +7,8 @@ import { UsersModule } from './users/users.module';
 import { RoomsModule } from './rooms/rooms.module';
 import { SnapshotsModule } from './snapshots/snapshots.module';
 
+import { AuthModule } from './auth/auth.module';
+
 @Module({
   imports: [
     ConfigModule.forRoot(),
@@ -16,6 +18,7 @@ import { SnapshotsModule } from './snapshots/snapshots.module';
     UsersModule,
     RoomsModule,
     SnapshotsModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
