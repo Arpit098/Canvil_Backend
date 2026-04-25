@@ -15,8 +15,9 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   }
 
   async validate(payload: JwtPayload) {
-    // We can do a DB lookup here if needed, but for stateless JWT just returning payload is enough usually
-    // or return { userId: payload.sub, email: payload.email };
-    return payload; // req.user = payload
+    return {
+      id: payload.sub,
+      email: payload.email,
+    };
   }
 }

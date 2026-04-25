@@ -38,6 +38,7 @@ export class AuthService {
         googleId: payload.sub,
       };
     } catch (error) {
+      console.error('Google Verify Error:', error);
       throw new ForbiddenException('Invalid Google Token');
     }
   }
@@ -58,7 +59,13 @@ export class AuthService {
     const tokens = await this.getTokens((user as any)._id, user.email);
     await this.updateRefreshToken((user as any)._id, tokens.refreshToken);
 
-    return tokens;
+    return {
+      ...tokens,
+      email: user.email,
+      name: user.name,
+      avatarUrl: user.avatarUrl,
+      isAuthenticated: true,
+    };
   }
 
   async logout(userId: string) {
@@ -67,10 +74,12 @@ export class AuthService {
 
   async refreshTokens(userId: string, rt: string) {
     const user = await this.usersService.findOne(userId); // Assuming findOne accepts string ID
+
     if (!user || !user.hashedRefreshToken)
       throw new ForbiddenException('Access Denied');
 
     const rtMatches = await bcrypt.compare(rt, user.hashedRefreshToken);
+
     if (!rtMatches) throw new ForbiddenException('Access Denied');
 
     const tokens = await this.getTokens((user as any)._id, user.email); // Ensure ID is string
